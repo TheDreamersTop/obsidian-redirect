@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Opening in Obsidian…</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+           max-width: 34rem; margin: 16vh auto; padding: 0 1.2rem;
+           color: #2b2b2b; line-height: 1.55; }
+    a    { color: #6a5acd; word-break: break-all; }
+    .muted { color: #8a8a8a; font-size: .9rem; margin-top: 1.4rem; }
+    code { background: #f3f2f8; padding: .15rem .35rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <p id="msg">Opening in Obsidian…</p>
+  <p class="muted">If nothing happens, <a id="manual" href="#">click here</a> — or paste this into your address bar:</p>
+  <p class="muted"><code id="raw"></code></p>
+
+  <script>
+  (function () {
+    // Link parameters arrive in the URL *fragment* (after '#'), which browsers
+    // never send to the server. So file paths / vault names stay client-side
+    // and are never written to any access log — even on a shared/public host.
+    //
+    // Example link the plugin produces:
+    //   https://o.nhuikm.org/#vault=MyVault&filepath=sys%2Fx.md&heading=Goal
+    var hash = location.hash.replace(/^#/, "");
+    if (!hash) {
+      document.getElementById("msg").textContent = "No link parameters found.";
+      return;
+    }
+    var target = "obsidian://adv-uri?" + hash;
+    document.getElementById("manual").href = target;
+    document.getElementById("raw").textContent = target;
+    // Hand off to the OS protocol handler → launches Obsidian.
+    location.replace(target);
+  })();
+  </script>
+</body>
+</html>
